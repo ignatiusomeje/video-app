@@ -1,0 +1,263 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrapAdmin() {
+      return isVerifiedEmail() && request.auth.token.email.lower() == 'mrexcel153@gmail.com';
+    }
+
+    function isAdmin() {
+      return isVerifiedEmail() && (
+        isBootstrapAdmin() ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidAdmin(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'createdAt']) &&
+        data.uid is string && data.uid == userId && isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 150 &&
+        data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$') &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'email',
+          'plan',
+          'planStatus',
+          'emailVerified',
+          'authProvider',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'email',
+          'phone',
+          'plan',
+          'planStatus',
+          'emailVerified',
+          'authProvider',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.uid is string && data.uid == userId && isValidId(data.uid) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 150 &&
+        data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$') &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 32)) &&
+        data.plan is string && data.plan in ['none', 'monthly', 'annual'] &&
+        data.planStatus is string && data.planStatus in ['inactive', 'active'] &&
+        data.emailVerified is bool &&
+        data.authProvider is string && data.authProvider in ['google', 'password'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidVideo(data, videoId) {
+      return data.keys().hasAll([
+          'id',
+          'title',
+          'fileName',
+          'duration',
+          'durationSec',
+          'sizeMb',
+          'resolution',
+          'thumbnailUrl',
+          'status',
+          'ownerId',
+          'uploadedLabel',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'title',
+          'fileName',
+          'duration',
+          'durationSec',
+          'sizeMb',
+          'resolution',
+          'thumbnailUrl',
+          'status',
+          'ownerId',
+          'uploadedLabel',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.id is string && data.id == videoId && isValidId(data.id) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 160 &&
+        data.duration is string && data.duration.size() == 5 && data.duration.matches('^\\d{2}:\\d{2}$') &&
+        data.durationSec is number && data.durationSec >= 1 && data.durationSec <= 86400 &&
+        data.sizeMb is number && data.sizeMb >= 1 && data.sizeMb <= 50000 &&
+        data.resolution is string && data.resolution in ['1080p MP4', '4K MP4', '4K MOV'] &&
+        data.thumbnailUrl is string && data.thumbnailUrl.size() >= 1 && data.thumbnailUrl.size() <= 500 &&
+        data.thumbnailUrl.matches('^(/images/[a-zA-Z0-9_\\-./]+|https://.+)$') &&
+        data.status is string && data.status in ['published', 'uploading', 'archived'] &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        data.uploadedLabel is string && data.uploadedLabel.size() >= 1 && data.uploadedLabel.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserDownload(data, userId, videoId) {
+      return data.keys().hasAll([
+          'videoId',
+          'userId',
+          'progress',
+          'status',
+          'savedAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'videoId',
+          'userId',
+          'progress',
+          'status',
+          'savedAt',
+          'updatedAt'
+        ]) &&
+        data.videoId is string && data.videoId == videoId && isValidId(data.videoId) &&
+        data.userId is string && data.userId == userId && isValidId(data.userId) &&
+        data.progress is number && data.progress >= 0 && data.progress <= 100 &&
+        data.status is string && data.status in ['downloading', 'completed'] &&
+        data.savedAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(userId) && isValidAdmin(incoming(), userId) && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedEmail() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().emailVerified == request.auth.token.email_verified &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedEmail() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            isOwner(userId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'phone', 'plan', 'planStatus', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(userId);
+
+      match /downloads/{videoId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(videoId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && ((isOwner(userId) && resource.data.userId == request.auth.uid) || isAdmin());
+        allow create: if isVerifiedEmail() &&
+          isValidId(userId) &&
+          isValidId(videoId) &&
+          isOwner(userId) &&
+          isValidUserDownload(incoming(), userId, videoId) &&
+          incoming().savedAt == request.time &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/videos/$(videoId));
+        allow update: if isVerifiedEmail() &&
+          isValidId(userId) &&
+          isValidId(videoId) &&
+          isValidUserDownload(incoming(), userId, videoId) &&
+          incoming().videoId == existing().videoId &&
+          incoming().userId == existing().userId &&
+          incoming().savedAt == existing().savedAt &&
+          incoming().updatedAt == request.time &&
+          (
+            isAdmin() ||
+            (
+              isOwner(userId) &&
+              existing().status != 'completed' &&
+              incoming().progress >= existing().progress &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['progress', 'status', 'updatedAt'])
+            )
+          );
+        allow delete: if isVerifiedEmail() && isValidId(userId) && isValidId(videoId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    match /videos/{videoId} {
+      allow get: if isSignedIn() && isValidId(videoId) && (resource.data.status == 'published' || isAdmin());
+      allow list: if isSignedIn() && (resource.data.status == 'published' || isAdmin());
+      allow create: if isAdmin() &&
+        isValidId(videoId) &&
+        isValidVideo(incoming(), videoId) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(videoId) &&
+        isValidVideo(incoming(), videoId) &&
+        incoming().id == existing().id &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'fileName',
+          'duration',
+          'durationSec',
+          'sizeMb',
+          'resolution',
+          'thumbnailUrl',
+          'status',
+          'uploadedLabel',
+          'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(videoId);
+    }
+  }
+}

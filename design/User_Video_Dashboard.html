@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Library — ReelLeaf</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f401f0d20fdcc86e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#00652C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#15803D',
+        'light-on-primary-container': '#D3FFD5',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD8A42',
+        'light-on-secondary-container': '#682C00',
+        'light-tertiary': '#97344A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B64C62',
+        'light-on-tertiary-container': '#FFF1F1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1B',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F2',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E6E9E7',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1B',
+        'light-surface-variant': '#DAE6D7',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6F7A6E',
+        'light-outline-variant': '#BECABC',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1EF',
+        'light-inverse-primary': '#79DB8D',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#15803D',
+        'dark-on-primary-container': '#D3FFD5',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#FFB2BD',
+        'dark-on-tertiary': '#630A25',
+        'dark-tertiary-container': '#B64C62',
+        'dark-on-tertiary-container': '#FFF1F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101413',
+        'dark-surface-dim': '#101413',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1B',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#3F493F',
+        'dark-on-surface-variant': '#BECABC',
+        'dark-outline': '#889487',
+        'dark-outline-variant': '#3F493F',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#006D30',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Geologica"', 'sans-serif'],
+        'body': ['"Geologica"', 'sans-serif'],
+        'label': ['"Geologica"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- App Shell Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-surface-container sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#" class="inline-flex items-center gap-gutter-sm text-light-on-surface">
+            <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">movie</span>
+            </span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">ReelLeaf</span>
+          </a>
+
+          <nav aria-label="User navigation" class="hidden sm:flex items-center gap-gutter-sm">
+            <a href="#" aria-current="page" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-body text-label-lg">Available videos</a>
+            <a href="#" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-lg transition-colors duration-state-change">My downloads</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="label-sm" class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary font-body text-label-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+            <span>Annual Studio Pass</span>
+          </span>
+          <a href="../user-login/UserLogin.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg">Sign out</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl w-full mx-auto px-gutter-lg md:px-gutter-xl py-gutter-xl flex-1 flex flex-col gap-gutter-xl">
+      <!-- Page Title + Summary -->
+      <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Available for download</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Download high-definition videos to your device or stream a quick preview.</p>
+        </div>
+        <div class="inline-flex items-center gap-gutter-md bg-light-surface-container-lowest rounded-full px-gutter-md py-gutter-sm shadow-sm">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">4 videos in catalog</span>
+          <span class="w-1 h-1 rounded-full bg-light-outline-variant"></span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">1 downloaded · 1 active</span>
+        </div>
+      </section>
+
+      <!-- Video Grid -->
+      <section aria-label="Downloadable videos" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Card 1: Actively Downloading (68%) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="aspect-video rounded-md bg-light-surface-container-high relative overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDednfzXMOEiOd1Qmjj1HatIX-6wK6M6_TdQRkktQwJ7iYJGiTB3aAkNoxbh4XaTSzKPKG5J9joR5e4eRQ-FWFReXbZyd1gHcAC8HybiStbVjsc-9e8JHtTE7AVpJPawD7HnR9YL_9-jYstY7GO7tRxD7j99EN6auQBHYxsigIKOK2SonqNSqIQ1UTl9r5C532LNLVKZL11CJcJKbMLmKRoZFLO5jM06ujQFwVEfIZ3egOmXjFceE53xg" alt="Morning Mist in Kyoto" class="w-full h-full object-cover" data-stitch-original-src="20d729f9bb924593===../../images/thumb_kyoto_mist.jpg">
+              <span data-design-text-token="mono-sm" class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm tabular-nums">04:18</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Morning Mist in Kyoto</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">428 MB · 4K MP4</p>
+            </div>
+            <!-- Download Progress Bar -->
+            <div class="bg-light-surface-container-low rounded-md p-gutter-sm flex flex-col gap-gutter-xs" id="progress-box-1">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary">Downloading...</span>
+                <span id="pct-1" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">68%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+                <div id="bar-1" class="h-full bg-light-primary rounded-full" style="width: 68%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="startDownload(1)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-variant text-light-primary font-body text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">downloading</span>
+              <span id="btn-label-1" data-design-text-token="label-lg" class="tabular-nums">68% · Downloading</span>
+            </button>
+            <button type="button" onclick="openPlayer(&#39;Morning Mist in Kyoto&#39;, &#39;04:18&#39;, &#39;../../images/thumb_kyoto_mist.jpg&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg">Play</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 2: Downloaded (100%) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="aspect-video rounded-md bg-light-surface-container-high relative overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA64DTFwXoFUbz4xpK34MJ4j2LnZQqErwEYnJNmNhrc2snn6cBP92Hk2ybIXmo7iQ8cVPhNDCaY5WvpfMJEZSF5l6Rn-elz4vElIsv6TH33TT3JGi89X1tWO63-o6tOPy0ywtQmiKfmS-W-PgLaGxQ4CUptgLgPw-0b8RLb5xrXHu7NjJPTCfwjIDqimFwkqsO-hncKdPCxb_ZJrkRvdxsQdmcZxJsUt1Eh-t7b8IVCJ8w5R4tJa6ovLuZz" alt="Coastal Drone Study" class="w-full h-full object-cover" data-stitch-original-src="2c0912098c353a3a===../../images/thumb_coastal_drone.jpg">
+              <span data-design-text-token="mono-sm" class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm tabular-nums">03:42</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Coastal Drone Study</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">312 MB · 4K MP4</p>
+            </div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary inline-flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                  <span>Saved to device</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">100%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+                <div class="h-full bg-light-primary rounded-full" style="width: 100%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <button type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-primary font-body text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download_done</span>
+              <span data-design-text-token="label-lg">Downloaded</span>
+            </button>
+            <button type="button" onclick="openPlayer(&#39;Coastal Drone Study&#39;, &#39;03:42&#39;, &#39;../../images/thumb_coastal_drone.jpg&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg">Play</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 3: Ready to Download -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="aspect-video rounded-md bg-light-surface-container-high relative overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcHVmyt_t81XIjVs-WoccDeVmQNdAxN5usTlId8JnJsokJWh4_NNx3q1LutB5Yo_gLL-OwzgSfi_Wm1pDw5Fj_39kfqVyAiFeacqmKhn4Se4GDuViUsnT3ui9asG_Mu6WgqsCAq6TXptBiTu8MxRaqfWktNn4d6XTaaNKa_TMkIj-T3XOC2HXxw9ApJbXFIW5BBa0l2jsAHumV9Numq9XM97pJggi6A-ousQYNXI_vCSSiJy_LU30yRntPacs" alt="Stoneware Wheel Session" class="w-full h-full object-cover" data-stitch-original-src="3e95b6db2fe457de===../../images/thumb_ceramic_studio.jpg">
+              <span data-design-text-token="mono-sm" class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm tabular-nums">06:15</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Stoneware Wheel Session</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">584 MB · 4K MP4</p>
+            </div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-sm flex flex-col gap-gutter-xs" id="progress-box-3" hidden>
+              <div class="flex items-center justify-between">
+                <span id="status-3" data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary">Downloading...</span>
+                <span id="pct-3" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">0%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+                <div id="bar-3" class="h-full bg-light-primary rounded-full" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="startDownload(3)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span id="btn-label-3" data-design-text-token="label-lg">Download video</span>
+            </button>
+            <button type="button" onclick="openPlayer(&#39;Stoneware Wheel Session&#39;, &#39;06:15&#39;, &#39;../../images/thumb_ceramic_studio.jpg&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg">Play</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 4: Ready to Download -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="aspect-video rounded-md bg-light-surface-container-high relative overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBiwJs6BIRpg_DOC-LdL-1-tmhq90BJMqVnyWqx0G4HnS-4-II46LRpp1R-koQWt58_oNeL5ewum8G3aT6HsJ5vlPMYjxPvyyOjoirVdcQ2aKNrfHuKRAD6mpYYwjATWUivWRlbB-7gfq0vZUiWKb5B6tqFaWgo3dHh0HLzRGeT3rAtS0ryqb70VMUwfqXbeSPMXFiHajCOkFXPzalt4wHiuRKFE9ajKnfkt9uZ5jJq5bxIo48AusnXJb6L" alt="Bernina Valley Crossing" class="w-full h-full object-cover" data-stitch-original-src="47449d82be461937===../../images/thumb_alpine_train.jpg">
+              <span data-design-text-token="mono-sm" class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm tabular-nums">02:54</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Bernina Valley Crossing</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">246 MB · 4K MP4</p>
+            </div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-sm flex flex-col gap-gutter-xs" id="progress-box-4" hidden>
+              <div class="flex items-center justify-between">
+                <span id="status-4" data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary">Downloading...</span>
+                <span id="pct-4" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">0%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+                <div id="bar-4" class="h-full bg-light-primary rounded-full" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="startDownload(4)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span id="btn-label-4" data-design-text-token="label-lg">Download video</span>
+            </button>
+            <button type="button" onclick="openPlayer(&#39;Bernina Valley Crossing&#39;, &#39;02:54&#39;, &#39;../../images/thumb_alpine_train.jpg&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg">Play</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Video Player Modal -->
+  <dialog id="player-modal" class="rounded-xl bg-light-surface-container-lowest text-light-on-surface p-gutter-lg shadow-xl max-w-2xl w-full backdrop:bg-light-inverse-surface/60">
+    <header class="flex items-center justify-between gap-gutter-md mb-gutter-md">
+      <div class="flex flex-col">
+        <h2 id="player-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Video preview</h2>
+        <span id="player-duration" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">04:18</span>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;player-modal&#39;).close()" aria-label="Close player" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="aspect-video rounded-lg bg-light-inverse-surface relative overflow-hidden flex items-center justify-center">
+      <img id="player-thumb" src="https://lh3.googleusercontent.com/aida/ALJJyrDednfzXMOEiOd1Qmjj1HatIX-6wK6M6_TdQRkktQwJ7iYJGiTB3aAkNoxbh4XaTSzKPKG5J9joR5e4eRQ-FWFReXbZyd1gHcAC8HybiStbVjsc-9e8JHtTE7AVpJPawD7HnR9YL_9-jYstY7GO7tRxD7j99EN6auQBHYxsigIKOK2SonqNSqIQ1UTl9r5C532LNLVKZL11CJcJKbMLmKRoZFLO5jM06ujQFwVEfIZ3egOmXjFceE53xg" alt="Video preview frame" class="w-full h-full object-cover opacity-80" data-stitch-original-src="20d729f9bb924593===../../images/thumb_kyoto_mist.jpg">
+      <button type="button" aria-label="Play video" class="absolute w-16 h-16 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center shadow-lg hover:bg-light-primary-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-display-lg" aria-hidden="true">play_arrow</span>
+      </button>
+    </div>
+  </dialog>
+
+  <script>
+    function openPlayer(title, duration, thumb) {
+      document.getElementById('player-title').textContent = title;
+      document.getElementById('player-duration').textContent = duration + ' · HD Stream';
+      document.getElementById('player-thumb').src = thumb;
+      document.getElementById('player-modal').showModal();
+    }
+
+    function startDownload(id) {
+      const box = document.getElementById('progress-box-' + id);
+      const pctEl = document.getElementById('pct-' + id);
+      const bar = document.getElementById('bar-' + id);
+      const label = document.getElementById('btn-label-' + id);
+      if (box) box.hidden = false;
+      let pct = id === 1 ? 68 : 0;
+      const timer = setInterval(() => {
+        pct = Math.min(100, pct + 8);
+        if (pctEl) pctEl.textContent = pct + '%';
+        if (bar) bar.style.width = pct + '%';
+        if (label) label.textContent = pct < 100 ? pct + '% · Downloading' : 'Downloaded (100%)';
+        if (pct >= 100) {
+          clearInterval(timer);
+          const statusEl = document.getElementById('status-' + id);
+          if (statusEl) statusEl.textContent = 'Saved to device';
+        }
+      }, 250);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,265 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Marker document granting administrator privileges to a user UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Administrator Firebase Auth UID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 150,
+          "description": "Administrator email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and active subscription pass state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the account owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "User full display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 150,
+          "description": "Primary email address (PII)."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32,
+          "description": "Optional phone number (PII)."
+        },
+        "plan": {
+          "type": "string",
+          "enum": ["none", "monthly", "annual"],
+          "description": "Selected ReelLeaf subscription pass."
+        },
+        "planStatus": {
+          "type": "string",
+          "enum": ["inactive", "active"],
+          "description": "Current status of the subscription pass."
+        },
+        "emailVerified": {
+          "type": "boolean",
+          "description": "Whether the account email has been verified."
+        },
+        "authProvider": {
+          "type": "string",
+          "enum": ["google", "password"],
+          "description": "Sign-in provider used to create the account."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable account creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last profile update server timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "plan",
+        "planStatus",
+        "emailVerified",
+        "authProvider",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "Catalog entry for a downloadable HD/4K video managed by ReelLeaf admins.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique video document identifier."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display title of the video."
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Master video filename (e.g., kyoto_mist_4k_master.mp4)."
+        },
+        "duration": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$",
+          "description": "Formatted duration string in MM:SS."
+        },
+        "durationSec": {
+          "type": "number",
+          "description": "Total duration in seconds (1..86400)."
+        },
+        "sizeMb": {
+          "type": "number",
+          "description": "File size in megabytes (1..50000)."
+        },
+        "resolution": {
+          "type": "string",
+          "enum": ["1080p MP4", "4K MP4", "4K MOV"],
+          "description": "Master video encoding format and resolution."
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Local path or HTTPS URL for the 16:9 thumbnail image."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "uploading", "archived"],
+          "description": "Publication visibility state."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the administrator who uploaded the video."
+        },
+        "uploadedLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Human-readable upload date label (e.g., Dec 22, 2026)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last modification server timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "fileName",
+        "duration",
+        "durationSec",
+        "sizeMb",
+        "resolution",
+        "thumbnailUrl",
+        "status",
+        "ownerId",
+        "uploadedLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserDownload": {
+      "title": "UserDownload",
+      "description": "Per-user download status and progress record for a catalog video.",
+      "type": "object",
+      "properties": {
+        "videoId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID of the catalog video being downloaded."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the subscriber."
+        },
+        "progress": {
+          "type": "number",
+          "description": "Integer download percentage from 0 to 100."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["downloading", "completed"],
+          "description": "Download lifecycle state."
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable timestamp when download started."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last progress update server timestamp."
+        }
+      },
+      "required": [
+        "videoId",
+        "userId",
+        "progress",
+        "status",
+        "savedAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Administrator allowlist keyed by Firebase Auth UID."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and subscription passes (strictly owner/admin read)."
+    },
+    "/users/{userId}/downloads/{videoId}": {
+      "schema": { "$ref": "#/entities/UserDownload" },
+      "description": "Subscriber download progress and completed offline saves."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/Video" },
+      "description": "ReelLeaf master video catalog (published videos readable by signed-in users, mutations strictly admin-only)."
+    }
+  }
+}

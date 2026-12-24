@@ -1,0 +1,6 @@
+{
+  "name": "ReelLeaf",
+  "description": "Subscribed HD and 4K video vault with email verification, plan selection, subscriber downloads, and admin catalog management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

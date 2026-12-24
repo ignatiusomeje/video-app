@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-light-primary: #00652C;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #15803D;
+  --color-light-on-primary-container: #D3FFD5;
+  --color-light-secondary: #9B4500;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FD8A42;
+  --color-light-on-secondary-container: #682C00;
+  --color-light-tertiary: #97344A;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #B64C62;
+  --color-light-on-tertiary-container: #FFF1F1;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F7FAF8;
+  --color-light-on-background: #181C1B;
+  --color-light-surface: #F7FAF8;
+  --color-light-surface-dim: #D7DBD9;
+  --color-light-surface-bright: #F7FAF8;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F1F4F2;
+  --color-light-surface-container: #EBEFED;
+  --color-light-surface-container-high: #E6E9E7;
+  --color-light-surface-container-highest: #E0E3E1;
+  --color-light-on-surface: #181C1B;
+  --color-light-surface-variant: #DAE6D7;
+  --color-light-on-surface-variant: #3F493F;
+  --color-light-outline: #6F7A6E;
+  --color-light-outline-variant: #BECABC;
+  --color-light-inverse-surface: #2D3130;
+  --color-light-inverse-on-surface: #EEF1EF;
+  --color-light-inverse-primary: #79DB8D;
+
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-headline: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-title: var(--font-geologica), "Geologica", sans-serif;
+  --font-body: var(--font-geologica), "Geologica", sans-serif;
+  --font-label: var(--font-geologica), "Geologica", sans-serif;
+  --font-mono: var(--font-source-code-pro), "Source Code Pro", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #F7FAF8;
+    color: #181C1B;
+    font-family: var(--font-geologica), "Geologica", sans-serif;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

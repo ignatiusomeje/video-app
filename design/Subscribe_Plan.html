@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscribe — ReelLeaf</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f401f0d20fdcc86e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#00652C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#15803D',
+        'light-on-primary-container': '#D3FFD5',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD8A42',
+        'light-on-secondary-container': '#682C00',
+        'light-tertiary': '#97344A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B64C62',
+        'light-on-tertiary-container': '#FFF1F1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1B',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F2',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E6E9E7',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1B',
+        'light-surface-variant': '#DAE6D7',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6F7A6E',
+        'light-outline-variant': '#BECABC',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1EF',
+        'light-inverse-primary': '#79DB8D',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#15803D',
+        'dark-on-primary-container': '#D3FFD5',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#FFB2BD',
+        'dark-on-tertiary': '#630A25',
+        'dark-tertiary-container': '#B64C62',
+        'dark-on-tertiary-container': '#FFF1F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101413',
+        'dark-surface-dim': '#101413',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1B',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#3F493F',
+        'dark-on-surface-variant': '#BECABC',
+        'dark-outline': '#889487',
+        'dark-outline-variant': '#3F493F',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#006D30',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Geologica"', 'sans-serif'],
+        'body': ['"Geologica"', 'sans-serif'],
+        'label': ['"Geologica"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between p-gutter-lg md:p-gutter-xl">
+    <!-- Top Header -->
+    <header class="max-w-5xl w-full mx-auto flex items-center justify-between">
+      <div class="inline-flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">movie</span>
+        </span>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">ReelLeaf</span>
+      </div>
+      <span data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant font-body text-label-sm text-light-primary inline-flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+        <span>Account verified</span>
+      </span>
+    </header>
+
+    <!-- Main Subscription Selection -->
+    <main class="max-w-4xl w-full mx-auto my-gutter-xl flex flex-col gap-gutter-xl">
+      <section class="text-center flex flex-col gap-gutter-sm max-w-xl mx-auto">
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Choose your video pass</h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">Subscribe to unlock instant 4K downloads and offline playback across the entire ReelLeaf catalog.</p>
+      </section>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Monthly Plan -->
+        <article id="plan-monthly" role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" onclick="selectPlan(&#39;monthly&#39;)" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border-2 border-light-outline-variant flex flex-col justify-between gap-gutter-lg cursor-pointer hover:bg-light-surface-container-low transition-colors duration-state-change h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Monthly Pass</h2>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low font-body text-label-sm text-light-on-surface-variant">Flexible</span>
+            </div>
+            <div class="flex items-baseline gap-gutter-xs">
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-on-surface tabular-nums">$12</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">/ month</span>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Unlimited HD &amp; 4K video downloads</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Built-in browser video player</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Cancel anytime with one click</span>
+              </li>
+            </ul>
+          </div>
+          <div class="pt-gutter-sm border-t border-light-surface-container">
+            <span id="monthly-status" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant">Click to select Monthly Pass</span>
+          </div>
+        </article>
+
+        <!-- Annual Studio Plan (Selected Default) -->
+        <article id="plan-annual" role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" onclick="selectPlan(&#39;annual&#39;)" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border-2 border-light-primary flex flex-col justify-between gap-gutter-lg cursor-pointer shadow-sm transition-colors duration-state-change h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Annual Studio Pass</h2>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-body text-label-sm">Save 31%</span>
+            </div>
+            <div class="flex items-baseline gap-gutter-xs">
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-primary tabular-nums">$99</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">/ year</span>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Everything in Monthly Pass</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Priority high-speed batch downloads</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Early access to new weekly uploads</span>
+              </li>
+            </ul>
+          </div>
+          <div class="pt-gutter-sm border-t border-light-surface-container">
+            <span id="annual-status" data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary">Selected · Best value</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Subscribe Action Bar -->
+      <div class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-sm flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="summary-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Annual Studio Pass — $99.00 billed yearly</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Instant access to all downloadable videos right after checkout</span>
+        </div>
+        <a href="../user-dashboard/UserDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm min-h-12 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-lg">Subscribe &amp; go to dashboard</span>
+        </a>
+      </div>
+    </main>
+
+    <footer class="max-w-5xl w-full mx-auto text-center">
+      <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Secure checkout · 14-day money-back guarantee</p>
+    </footer>
+  </div>
+
+  <script>
+    function selectPlan(plan) {
+      const monthly = document.getElementById('plan-monthly');
+      const annual = document.getElementById('plan-annual');
+      const mStatus = document.getElementById('monthly-status');
+      const aStatus = document.getElementById('annual-status');
+      const summary = document.getElementById('summary-title');
+
+      if (plan === 'monthly') {
+        monthly.classList.replace('border-light-outline-variant', 'border-light-primary');
+        annual.classList.replace('border-light-primary', 'border-light-outline-variant');
+        mStatus.textContent = 'Selected · Billed monthly';
+        mStatus.classList.replace('text-light-on-surface-variant', 'text-light-primary');
+        aStatus.textContent = 'Click to select Annual Studio Pass';
+        aStatus.classList.replace('text-light-primary', 'text-light-on-surface-variant');
+        summary.textContent = 'Monthly Pass — $12.00 billed monthly';
+      } else {
+        annual.classList.replace('border-light-outline-variant', 'border-light-primary');
+        monthly.classList.replace('border-light-primary', 'border-light-outline-variant');
+        aStatus.textContent = 'Selected · Best value';
+        aStatus.classList.replace('text-light-on-surface-variant', 'text-light-primary');
+        mStatus.textContent = 'Click to select Monthly Pass';
+        mStatus.classList.replace('text-light-primary', 'text-light-on-surface-variant');
+        summary.textContent = 'Annual Studio Pass — $99.00 billed yearly';
+      }
+    }
+  </script>
+
+
+</body></html>
